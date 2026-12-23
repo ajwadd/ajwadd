@@ -1,110 +1,114 @@
 <div align="center">
 
-<!-- Bannière animée -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:312e81,100:6366f1&height=210&section=header&text=Abdelhafid%20Belfqir&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=Full-Stack%20Software%20Engineer%20%E2%80%A2%20Java%20/%20Spring%20Boot%20%E2%80%A2%20Angular%20%E2%80%A2%20Cloud%20AWS&descAlignY=60&descSize=17&animation=fadeIn" width="100%" alt="Abdelhafid Belfqir Banner" />
-
-<!-- Texte animé (Typing SVG) -->
-<a href="https://github.com/ajwadd">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=818CF8&center=true&vCenter=true&width=720&lines=Java+17+%26+Spring+Boot+3+Backend+Architect;Angular+%26+React+TypeScript+Frontend+Developer;Microservices+%E2%80%A2+JWT+%26+Keycloak+Security+%E2%80%A2+AWS+Cloud" alt="Typing SVG" />
-</a>
+<img src="./assets/header.svg" width="100%" alt="Abdelhafid Belfqir — Full-Stack Software Engineer" />
 
 <br/>
 
-<!-- Boutons de contact -->
 <a href="mailto:hafid.belfqir@gmail.com">
-  <img src="https://img.shields.io/badge/Email-hafid.belfqir%40gmail.com-6366F1?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  <img src="https://img.shields.io/badge/Contact_Me-hafid.belfqir%40gmail.com-6366F1?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
 </a>
-<a href="https://github.com/ajwadd/Portfolio" target="_blank">
-  <img src="https://img.shields.io/badge/Portfolio-Projects-0F172A?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
+<a href="https://github.com/ajwadd?tab=repositories">
+  <img src="https://img.shields.io/badge/Projects-21%2B_Repositories-0F172A?style=for-the-badge&logo=github&logoColor=white" alt="Repositories" />
 </a>
-<a href="https://github.com/ajwadd?tab=repositories" target="_blank">
-  <img src="https://img.shields.io/badge/GitHub-21%2B%20Repositories-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repos" />
+<a href="https://github.com/ajwadd/eventpro-api">
+  <img src="https://img.shields.io/badge/Flagship-EventPro_Cloud_AWS-F59E0B?style=for-the-badge&logo=amazonaws&logoColor=white" alt="EventPro AWS" />
 </a>
 
 </div>
 
+<br/>
+
+## 🎯 Profil Ingénieur
+
+> Je conçois et déploie des applications **Full-Stack orientées production**, avec une forte expertise en **Java / Spring Boot**, **Angular / React**, **Sécurité applicative (JWT, RBAC, OAuth2/Keycloak)** et **Cloud AWS**.
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <strong>⚙️ Backend</strong><br/>
+      <sub>Java 17 • Spring Boot 3<br/>Microservices • JPA / SQL<br/>Concurrency & Idempotency</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>🔐 Sécurité & IAM</strong><br/>
+      <sub>Spring Security • JWT<br/>RBAC • Anti-IDOR<br/>Keycloak OIDC / OAuth2</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>🎨 Frontend & Mobile</strong><br/>
+      <sub>Angular (Standalone)<br/>React • Redux • TypeScript<br/>Ionic / Capacitor</sub>
+    </td>
+    <td align="center" width="25%">
+      <strong>☁️ Cloud & DevOps</strong><br/>
+      <sub>AWS EC2 • RDS • VPC<br/>Security Groups • SSL<br/>Docker • Linux • systemd</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
-### 👋 À propos de moi
+## ⭐ Projet Phare — EventPro (Billetterie Full-Stack déployée sur AWS)
 
-Développeur **Full-Stack Java / Spring Boot & Angular / React** passionné par la conception d'architectures robustes, sécurisées et prêtes pour la production sur le **Cloud AWS**.
+Plateforme complète de gestion d'événements et billetterie haute concurrence :
+- **Backend ([`eventpro-api`](https://github.com/ajwadd/eventpro-api))** : verrous pessimistes (`PESSIMISTIC_WRITE`), réservations temporaires 10 min + scheduler, paiements idempotents, compostage unique (`409 Conflict`), règle de remboursement 48h, sécurité **JWT + RBAC** (`CLIENT`, `ORGANISATEUR`, `AGENT`, `ADMIN`), tests unitaires JUnit 5 / Mockito.
+- **Frontend ([`eventpro-frontend`](https://github.com/ajwadd/eventpro-frontend))** : Angular Standalone + Signals, intercepteur JWT Bearer, Role Guards, catalogue, checkout avec compte à rebours 10 min, e-billets, scanner Check-In et dashboard Organisateur.
+- **Infrastructure AWS** : Déployé sur **Amazon EC2** (`Amazon Linux 2023`, `systemd`) + **Amazon RDS PostgreSQL privé** (SSL obligatoire, chiffrement au repos, Security Groups dédiés, secrets externalisés).
 
-- 🏗️ **Backend & Architecture** : Conception d'APIs REST scalables, architectures **Microservices**, gestion de concurrence (`PESSIMISTIC_WRITE`), paiements idempotents et clean architecture.
-- 🔐 **Sécurité Applicative** : Authentification stateless **Spring Security + JWT**, **RBAC**, protection **anti-IDOR**, **OAuth 2.0 / OIDC (Keycloak)** et externalisation des secrets.
-- ☁️ **Cloud & DevOps** : Déploiement sur **AWS (EC2, RDS PostgreSQL privé, VPC, Security Groups, SSL/TLS, `systemd`)**, Docker et workflows GitHub Flow (Issues, PRs, CI/CD).
-- 🎯 **Objectif** : Ouvert aux opportunités **Full-Stack / Backend Java – Spring Boot – Angular**.
+```mermaid
+flowchart LR
+    UI["Angular Frontend\n(Standalone • Signals • JWT)"] -->|"REST API + Bearer JWT"| API["EventPro API (Spring Boot 3)\nAWS EC2 • systemd • RBAC"]
+    API -->|"TCP 5432 + SSL\nPrivate VPC SG"| DB[("Amazon RDS PostgreSQL\nEncrypted • Non-Public")]
+```
+
+<div align="center">
+  <a href="https://github.com/ajwadd/eventpro-api">
+    <img src="https://img.shields.io/badge/Explore_Backend-eventpro--api-6366F1?style=for-the-badge&logo=springboot&logoColor=white" />
+  </a>
+  <a href="https://github.com/ajwadd/eventpro-frontend">
+    <img src="https://img.shields.io/badge/Explore_Frontend-eventpro--frontend-DD0031?style=for-the-badge&logo=angular&logoColor=white" />
+  </a>
+</div>
 
 ---
 
-### 🚀 Projets Phares
+## 💼 Autres Projets Réalisés
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🎟️ EventPro — Billetterie Full-Stack (AWS)</h3>
+      <h3>🏦 <a href="https://github.com/ajwadd/Microservices-EBank">Microservices-EBank</a></h3>
+      <p>Architecture bancaire distribuée en <strong>Microservices</strong> (Java / Spring Boot), découpage par domaines métier et communication inter-services.</p>
       <p>
-        Plateforme complète de billetterie en ligne sécurisée par <strong>JWT & RBAC</strong> (<code>CLIENT</code>, <code>ORGANISATEUR</code>, <code>AGENT</code>, <code>ADMIN</code>), avec verrouillage pessimiste des stocks, réservation temporaire 10 min, paiements idempotents, e-billets et règle de remboursement 48h.
-      </p>
-      <p>
-        <strong>Stack :</strong> Java 17 • Spring Boot 3 • PostgreSQL • Angular • AWS EC2 & RDS
-      </p>
-      <p>
-        <a href="https://github.com/ajwadd/eventpro-api">
-          <img src="https://img.shields.io/badge/Backend-eventpro--api-6366F1?style=flat-square&logo=springboot&logoColor=white" />
-        </a>
-        <a href="https://github.com/ajwadd/eventpro-frontend">
-          <img src="https://img.shields.io/badge/Frontend-eventpro--frontend-DD0031?style=flat-square&logo=angular&logoColor=white" />
-        </a>
+        <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
+        <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" />
+        <img src="https://img.shields.io/badge/Microservices-0F172A?style=flat-square" />
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3>🏦 Microservices E-Bank</h3>
+      <h3>👥 <a href="https://github.com/ajwadd/Smart-SIRH">Smart-SIRH</a></h3>
+      <p>Système d'Information Ressources Humaines (SIRH) conçu en Java / Spring Boot pour automatiser et centraliser la gestion RH.</p>
       <p>
-        Application bancaire distribuée conçue en architecture <strong>Microservices</strong> avec Java & Spring Boot, illustrant la séparation des domaines, la communication inter-services et la scalabilité.
-      </p>
-      <p>
-        <strong>Stack :</strong> Java • Spring Boot • Spring Cloud • Microservices • REST API
-      </p>
-      <p>
-        <a href="https://github.com/ajwadd/Microservices-EBank">
-          <img src="https://img.shields.io/badge/Code-Microservices--EBank-0F172A?style=flat-square&logo=github&logoColor=white" />
-        </a>
+        <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
+        <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" />
+        <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
       </p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>👥 Smart-SIRH</h3>
+      <h3>🛒 <a href="https://github.com/ajwadd/react-ecommerce-frontend">E-Commerce Full-Stack (MERN)</a></h3>
+      <p>Boutique e-commerce complète avec <a href="https://github.com/ajwadd/react-ecommerce-frontend">React / Redux</a> côté client et <a href="https://github.com/ajwadd/ExpressJs-Ecommerce-backend">Node.js / Express</a> côté API.</p>
       <p>
-        Système d'Information des Ressources Humaines (SIRH) développé en Java / Spring Boot pour digitaliser la gestion du personnel et des processus RH.
-      </p>
-      <p>
-        <strong>Stack :</strong> Java • Spring Boot • JPA / Hibernate • PostgreSQL
-      </p>
-      <p>
-        <a href="https://github.com/ajwadd/Smart-SIRH">
-          <img src="https://img.shields.io/badge/Code-Smart--SIRH-0F172A?style=flat-square&logo=github&logoColor=white" />
-        </a>
+        <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
+        <img src="https://img.shields.io/badge/Redux-764ABC?style=flat-square&logo=redux&logoColor=white" />
+        <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3>🛒 E-Commerce Full-Stack & 📱 Mobile Booking</h3>
+      <h3>📱 <a href="https://github.com/ajwadd/ionic-booking-mobile-app">Ionic Booking Mobile</a> & <a href="https://github.com/ajwadd/Admin-dashboard-material-ui">Admin UI</a></h3>
+      <p>Application mobile cross-platform de réservation (Ionic / Capacitor / TypeScript) et tableau de bord d'administration moderne Material UI.</p>
       <p>
-        Plateforme e-commerce complète (<strong>React / Redux</strong> + <strong>Node.js / Express</strong>) ainsi qu'une application mobile de réservation cross-platform avec <strong>Ionic / Capacitor</strong>.
-      </p>
-      <p>
-        <strong>Stack :</strong> React • Redux • Node.js • Express • Ionic • TypeScript
-      </p>
-      <p>
-        <a href="https://github.com/ajwadd/react-ecommerce-frontend">
-          <img src="https://img.shields.io/badge/React-Frontend-61DAFB?style=flat-square&logo=react&logoColor=black" />
-        </a>
-        <a href="https://github.com/ajwadd/ExpressJs-Ecommerce-backend">
-          <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
-        </a>
-        <a href="https://github.com/ajwadd/ionic-booking-mobile-app">
-          <img src="https://img.shields.io/badge/Ionic-Mobile-3880FF?style=flat-square&logo=ionic&logoColor=white" />
-        </a>
+        <img src="https://img.shields.io/badge/Ionic-3880FF?style=flat-square&logo=ionic&logoColor=white" />
+        <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+        <img src="https://img.shields.io/badge/Material_UI-007FFF?style=flat-square&logo=mui&logoColor=white" />
       </p>
     </td>
   </tr>
@@ -112,38 +116,50 @@ Développeur **Full-Stack Java / Spring Boot & Angular / React** passionné par 
 
 ---
 
-### 🛠️ Stack Technique
+## 🛠️ Stack Technique
 
 <div align="center">
 
-#### Backend & Sécurité
-<img src="https://skillicons.dev/icons?i=java,spring,nodejs,express,maven,postman" alt="Backend Stack" />
+| Domaine | Technologies |
+| :--- | :--- |
+| **Backend** | <img src="https://skillicons.dev/icons?i=java,spring,nodejs,express,maven" height="34" /> |
+| **Frontend & Mobile** | <img src="https://skillicons.dev/icons?i=angular,ts,react,redux,js,html,css,materialui" height="34" /> |
+| **Cloud, BDD & DevOps** | <img src="https://skillicons.dev/icons?i=aws,docker,postgres,mysql,linux,git,github,postman" height="34" /> |
 
-#### Frontend & Mobile
-<img src="https://skillicons.dev/icons?i=angular,ts,react,redux,js,html,css,materialui" alt="Frontend Stack" />
+<br/>
 
-#### Cloud, DevOps & Bases de données
-<img src="https://skillicons.dev/icons?i=aws,docker,postgres,mysql,linux,git,github" alt="Cloud & DevOps Stack" />
+<img src="https://img.shields.io/badge/Spring_Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white" />
+<img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" />
+<img src="https://img.shields.io/badge/Keycloak_IAM-4D4D4D?style=flat-square&logo=keycloak&logoColor=white" />
+<img src="https://img.shields.io/badge/OAuth_2.0_%2F_OIDC-EB5424?style=flat-square" />
+<img src="https://img.shields.io/badge/JUnit_5_%26_Mockito-25A162?style=flat-square&logo=junit5&logoColor=white" />
+<img src="https://img.shields.io/badge/AWS_EC2_%26_RDS-FF9900?style=flat-square&logo=amazonaws&logoColor=white" />
 
 </div>
 
 ---
 
-### 📊 Activité & Statistiques GitHub
+## 📊 Activité & Statistiques GitHub
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=ajwadd&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0f172a&title_color=818cf8&icon_color=6366f1&text_color=e2e8f0" alt="GitHub Stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ajwadd&layout=compact&theme=tokyonight&hide_border=true&bg_color=0f172a&title_color=818cf8&text_color=e2e8f0" alt="Top Languages" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=ajwadd&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0b1120&title_color=818cf8&icon_color=38bdf8&text_color=e2e8f0" alt="GitHub Stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ajwadd&layout=compact&theme=tokyonight&hide_border=true&bg_color=0b1120&title_color=818cf8&text_color=e2e8f0" alt="Top Languages" />
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=ajwadd&theme=tokyonight&hide_border=true&background=0f172a&ring=6366f1&fire=f59e0b&currStreakLabel=818cf8" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=ajwadd&theme=tokyonight&hide_border=true&background=0b1120&ring=6366f1&fire=f59e0b&currStreakLabel=38bdf8" alt="GitHub Streak" />
 </div>
 
----
+<br/>
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,50:312e81,100:0f172a&height=100&section=footer" width="100%" alt="Footer" />
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ajwadd&bg_color=0b1120&color=e2e8f0&line=6366f1&point=38bdf8&area=true&area_color=6366f1&hide_border=true" width="100%" alt="Activity Graph" />
+</div>
+
+<br/>
+
+<div align="center">
+  <img src="./assets/footer.svg" width="100%" alt="Footer" />
 </div>
